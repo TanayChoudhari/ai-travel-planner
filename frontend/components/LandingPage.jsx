@@ -1,324 +1,429 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Button, Chip, Container, Paper, TextField } from "@mui/material";
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Button,
+  Chip,
+  Container,
+} from "@mui/material";
+import TripPlanningForm from "./TripPlanningForm";
 
-const destinations = [
+const itineraries = [
   {
-    name: "Kyoto",
-    country: "Japan",
-    detail: "Temples, tea & quiet mornings",
+    title: "Kyoto, at your own pace",
+    location: "Kyoto, Japan",
+    category: "Culture & slow travel",
+    duration: "7 days / 6 nights",
+    budget: "₹1,24,000",
     image:
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85",
-    tag: "Culture",
+      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85",
+    label: "A thoughtful first draft",
   },
   {
-    name: "Amalfi Coast",
-    country: "Italy",
-    detail: "Slow days by the sea",
+    title: "The long way around Amalfi",
+    location: "Amalfi Coast, Italy",
+    category: "Coast & cuisine",
+    duration: "6 days / 5 nights",
+    budget: "₹98,000",
     image:
-      "https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=900&q=85",
-    tag: "Coast",
+      "https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=1000&q=85",
+    label: "Room to wander",
   },
   {
-    name: "Marrakech",
-    country: "Morocco",
-    detail: "A colorful world of its own",
+    title: "Bali beyond the beaches",
+    location: "Bali, Indonesia",
+    category: "Nature & wellbeing",
+    duration: "8 days / 7 nights",
+    budget: "₹76,500",
     image:
-      "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=85",
-    tag: "Adventure",
-  },
-  {
-    name: "Bali",
-    country: "Indonesia",
-    detail: "Find your own kind of paradise",
-    image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85",
-    tag: "Nature",
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85",
+    label: "A little more nature",
   },
 ];
 
-const features = [
+const regions = [
   {
-    number: "01",
+    name: "Asia",
+    places: "Japan · India · Indonesia",
+    image:
+      "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Europe",
+    places: "Italy · Portugal · Iceland",
+    image:
+      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Africa",
+    places: "Morocco · Kenya · Namibia",
+    image:
+      "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "The Americas",
+    places: "Peru · Mexico · Canada",
+    image:
+      "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Oceania",
+    places: "Australia · New Zealand",
+    image:
+      "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Polar journeys",
+    places: "Antarctica · The Arctic",
+    image:
+      "https://images.unsplash.com/photo-1517783999520-f068d7431a60?auto=format&fit=crop&w=800&q=80",
+  },
+];
+
+const travelStyles = [
+  {
+    type: "SLOW TRAVEL · ITALY",
+    quote: "Leave room for the café you found by accident.",
+    note: "Unhurried days, long lunches, and no checklist to chase.",
+    icon: "☼",
+  },
+  {
+    type: "NATURE BREAK · BALI",
+    quote: "A full day outdoors, followed by absolutely nothing.",
+    note: "A little fresh air can make a whole trip feel different.",
+    icon: "⌁",
+  },
+  {
+    type: "CULTURE FIRST · KYOTO",
+    quote: "One neighborhood at a time. No rush to see it all.",
+    note: "Find the stories and small moments behind a place.",
     icon: "✳",
-    title: "Made for you",
-    text: "An itinerary shaped around your pace, your interests, and the way you love to travel.",
-  },
-  {
-    number: "02",
-    icon: "↗",
-    title: "Local, not touristy",
-    text: "Discover those tucked-away places and local favorites you won't find in a generic guide.",
-  },
-  {
-    number: "03",
-    icon: "♡",
-    title: "More wonder, less work",
-    text: "Skip the endless tabs. Get a thoughtful plan in minutes, then spend your time dreaming.",
   },
 ];
 
-function SearchMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-    >
-      <circle
-        cx="10.8"
-        cy="10.8"
-        r="6.8"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <path
-        d="m16 16 4.2 4.2"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+const guides = [
+  {
+    initials: "MI",
+    name: "Mira",
+    role: "Culture & local stories",
+    description: "For curious minds and days that take the scenic route.",
+    color: "lilac",
+  },
+  {
+    initials: "AR",
+    name: "Arin",
+    role: "Food & city breaks",
+    description: "Finds the neighborhood table worth lingering over.",
+    color: "peach",
+  },
+  {
+    initials: "NO",
+    name: "Noor",
+    role: "Nature & slow travel",
+    description: "Builds in breathing room, green trails, and quiet stays.",
+    color: "sage",
+  },
+];
 
-function DestinationCard({ destination }) {
+const faqs = [
+  {
+    question: "How does SafarAI create my itinerary?",
+    answer:
+      "Tell us where you want to go, what you enjoy, and how you like to travel. SafarAI uses those preferences to suggest a flexible day-by-day starting point you can make your own.",
+  },
+  {
+    question: "Can I change the plan after it is created?",
+    answer:
+      "Absolutely. Treat your itinerary as a starting point. Swap activities, change the pace, or adjust the destinations until it feels right for you.",
+  },
+  {
+    question: "Are the trip budgets final prices?",
+    answer:
+      "No. Budgets shown on example itineraries are estimates for inspiration, not live quotes. Actual costs vary by dates, availability, travel style, and bookings.",
+  },
+  {
+    question: "Can I plan a trip for a group?",
+    answer:
+      "Yes. You can include your group size and shared interests when you start planning, then tune the itinerary to balance everyone's must-dos and downtime.",
+  },
+];
+
+function TourCard({ itinerary }) {
   return (
-    <article className="destination-card">
+    <article className="tour-card">
       <div
-        className="destination-image"
+        className="tour-image"
         role="img"
-        aria-label={`${destination.name}, ${destination.country}`}
-        style={{ backgroundImage: `url("${destination.image}")` }}
+        aria-label={`Travel inspiration: ${itinerary.location}`}
+        style={{ backgroundImage: `url("${itinerary.image}")` }}
       >
-        <Chip label={destination.tag} size="small" className="destination-tag" />
-        <span className="destination-arrow" aria-hidden="true">
-          ↗
-        </span>
+        <Chip label={itinerary.category} className="tour-category" size="small" />
+        <span className="tour-image-label">{itinerary.label}</span>
       </div>
-      <div className="destination-copy">
-        <div>
-          <h3>{destination.name}</h3>
-          <p>{destination.country}</p>
+      <div className="tour-copy">
+        <p className="tour-location">{itinerary.location}</p>
+        <h3>{itinerary.title}</h3>
+        <div className="tour-metadata">
+          <span>
+            <b aria-hidden="true">◷</b> {itinerary.duration}
+          </span>
+          <span>
+            <b aria-hidden="true">✦</b> Made around you
+          </span>
         </div>
-        <span className="destination-detail">{destination.detail}</span>
+        <div className="tour-price-row">
+          <div>
+            <span className="price-caption">Example budget from</span>
+            <strong>{itinerary.budget}</strong>
+          </div>
+          <a href="#trip-search" aria-label={`Plan a trip to ${itinerary.location}`}>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </article>
   );
 }
 
+function RegionCard({ region }) {
+  return (
+    <a className="region-card" href="#trip-search">
+      <div
+        className="region-image"
+        role="img"
+        aria-label={`Explore ${region.name}`}
+        style={{ backgroundImage: `url("${region.image}")` }}
+      />
+      <span className="region-shade" />
+      <span className="region-copy">
+        <strong>{region.name}</strong>
+        <small>{region.places}</small>
+      </span>
+      <span className="region-arrow" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  );
+}
+
 export default function LandingPage() {
-  const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
 
-  const filteredDestinations = useMemo(() => {
+  const filteredItineraries = useMemo(() => {
     const term = search.trim().toLowerCase();
-    if (!term) return destinations;
-    return destinations.filter((destination) =>
-      `${destination.name} ${destination.country} ${destination.tag}`
+    if (!term) return itineraries;
+    return itineraries.filter((itinerary) =>
+      `${itinerary.title} ${itinerary.location} ${itinerary.category}`
         .toLowerCase()
         .includes(term),
     );
   }, [search]);
 
-  function handleSearch(event) {
-    event.preventDefault();
-    setSearch(query);
-    document.getElementById("destinations")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }
-
   return (
     <main>
-      <section className="hero">
-        <Container maxWidth="lg" className="page-container">
-          <header className="site-header">
-            <a className="brand" href="#" aria-label="SafarAI home">
-              <span className="brand-mark">s</span>
-              <span>
-                Safar<span className="brand-ai">AI</span>
-              </span>
-            </a>
-            <nav className="desktop-nav" aria-label="Main navigation">
-              <a href="#destinations">Destinations</a>
-              <a href="#why-safar">Why SafarAI</a>
-            </nav>
-            <Button className="header-cta" href="#plan" variant="outlined">
-              Plan a trip <span aria-hidden="true">↗</span>
-            </Button>
-          </header>
-
-          <div className="hero-content">
-            <div className="hero-copy">
-              <div className="eyebrow hero-eyebrow">
-                <span className="eyebrow-line" />
-                YOUR NEXT CHAPTER STARTS HERE
-              </div>
-              <h1>
-                The world is
-                <br />
-                yours to <em>find.</em>
-              </h1>
-              <p className="hero-description">
-                Less scrolling, more soul-stirring. Tell us what moves you —
-                we&apos;ll find the places that feel like <i>you.</i>
-              </p>
-              <a className="text-link" href="#destinations">
-                Find your somewhere <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <div className="hero-photo-wrap">
-              <div
-                className="hero-photo"
-                role="img"
-                aria-label="A traveler looking out across a mountain landscape"
-              />
-              <div className="photo-caption">
-                <span className="caption-dot" />
-                MADE FOR THE WAY YOU WANDER
-              </div>
-              <div className="photo-note">
-                <span>✳</span>
-                <p>
-                  Your kind
-                  <br />
-                  of somewhere.
-                </p>
-              </div>
-            </div>
+      <section className="market-hero">
+        <div className="market-hero-image" aria-hidden="true" />
+        <Container maxWidth="lg" className="market-container market-hero-content">
+          <div className="hero-kicker">
+            <span />
+            YOUR NEXT ADVENTURE, MADE PERSONAL
           </div>
+          <h1>
+            Big world.
+            <br />
+            <em>Very you.</em>
+          </h1>
+          <p>
+            Tell us what you love. We&apos;ll turn it into a trip that feels
+            like it could only be yours.
+          </p>
+          <div className="hero-proof">
+            <span><b>✦</b> Thoughtful routes</span>
+            <span><b>✦</b> Your pace, always</span>
+            <span><b>✦</b> No planning spiral</span>
+          </div>
+        </Container>
+        
+        <TripPlanningForm onSearch={setSearch} />
 
-          <Paper
-            component="form"
-            elevation={0}
-            className="search-panel"
-            onSubmit={handleSearch}
-            id="plan"
-          >
-            <div className="search-intro">
-              <span className="search-icon">
-                <SearchMark />
-              </span>
-              <div>
-                <strong>Where to next?</strong>
-                <span>Let&apos;s make it personal.</span>
-              </div>
-            </div>
-            <div className="search-divider" />
-            <TextField
-              className="destination-input"
-              variant="standard"
-              placeholder="Try “somewhere by the sea”"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              slotProps={{
-                htmlInput: {
-                  "aria-label": "Search destination or travel style",
-                },
-                input: { disableUnderline: true },
-              }}
-            />
-            <Button type="submit" className="search-button" variant="contained">
-              Explore <span aria-hidden="true">↗</span>
-            </Button>
-          </Paper>
+      </section>
+
+      <section className="trust-strip" aria-label="SafarAI travel planning benefits">
+        <Container maxWidth="lg" className="market-container trust-inner">
+          <div className="trust-intro">
+            <span className="trust-star">✳</span>
+            <strong>A better kind of trip starts here</strong>
+          </div>
+          <div className="trust-point">
+            <strong>03</strong>
+            <span>Sample itineraries to explore</span>
+          </div>
+          <div className="trust-point">
+            <strong>06</strong>
+            <span>Regions to wander</span>
+          </div>
+          <div className="trust-point">
+            <strong>03</strong>
+            <span>AI planning styles to try</span>
+          </div>
         </Container>
       </section>
 
-      <section className="destinations-section" id="destinations">
-        <Container maxWidth="lg" className="page-container">
-          <div className="section-heading">
+      <section className="market-section ideas-section" id="trip-ideas">
+        <Container maxWidth="lg" className="market-container">
+          <div className="market-section-heading">
             <div>
-              <div className="eyebrow">
-                <span className="eyebrow-line" />
-                A LITTLE INSPIRATION
-              </div>
-              <h2>
-                Places with a
-                <br className="mobile-break" /> pull of their own.
-              </h2>
+              <p className="section-eyebrow">A FEW PLACES TO BEGIN</p>
+              <h2>Trips worth looking forward to.</h2>
+              <p className="section-description">
+                Browse a few sample itineraries. Every detail can change to fit you.
+              </p>
             </div>
-            <p className="section-aside">
-              The best trips don&apos;t start with a checklist. They start with
-              a feeling.
-            </p>
+            <a className="section-action" href="#trip-search">
+              Build a trip from scratch <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
           {search && (
-            <p className="search-result-label" aria-live="polite">
-              {filteredDestinations.length
-                ? `Showing places for “${search}”`
-                : `No exact matches for “${search}” — try a destination or style like culture, coast, or nature.`}
+            <p className="market-search-status" aria-live="polite">
+              {filteredItineraries.length
+                ? `Showing ideas for “${search}”`
+                : `No sample trips match “${search}”. Try Japan, Italy, Bali, culture, or coast.`}
             </p>
           )}
 
-          <div className="destination-grid">
-            {filteredDestinations.map((destination) => (
-              <DestinationCard
-                key={destination.name}
-                destination={destination}
-              />
+          <div className="tour-grid">
+            {filteredItineraries.map((itinerary) => (
+              <TourCard key={itinerary.title} itinerary={itinerary} />
             ))}
           </div>
-          <div className="destination-footer">
-            <span>GOOD PLACES. BETTER STORIES.</span>
-            <a href="#plan">
-              Find a place that feels like yours <span aria-hidden="true">↗</span>
-            </a>
+          <p className="estimate-note">
+            Example budgets are for inspiration only and are not live quotes.
+          </p>
+        </Container>
+      </section>
+
+      <section className="region-section" id="regions">
+        <Container maxWidth="lg" className="market-container">
+          <div className="market-section-heading region-heading">
+            <div>
+              <p className="section-eyebrow">A WORLD OF POSSIBILITIES</p>
+              <h2>Where will curiosity take you?</h2>
+            </div>
+            <p className="region-heading-copy">
+              Big-name places, small-town surprises, and all the in-between.
+            </p>
+          </div>
+          <div className="region-grid">
+            {regions.map((region) => (
+              <RegionCard key={region.name} region={region} />
+            ))}
           </div>
         </Container>
       </section>
 
-      <section className="features-section" id="why-safar">
-        <Container maxWidth="lg" className="page-container">
-          <div className="features-heading">
-            <div className="eyebrow">
-              <span className="eyebrow-line" />
-              THE SAFARAI DIFFERENCE
+      <section className="style-section" id="travel-styles">
+        <Container maxWidth="lg" className="market-container">
+          <div className="market-section-heading">
+            <div>
+              <p className="section-eyebrow">TRAVEL YOUR WAY</p>
+              <h2>Start with the feeling.</h2>
+              <p className="section-description">
+                The best itineraries leave space for the moments you didn&apos;t plan.
+              </p>
             </div>
-            <h2>
-              Travel planning,
-              <br /> with <em>a little more heart.</em>
-            </h2>
-            <p>
-              A good trip changes your view. Planning it shouldn&apos;t change
-              your mood.
-            </p>
+            <span className="style-heading-mark" aria-hidden="true">✳</span>
           </div>
-          <div className="feature-grid">
-            {features.map((feature) => (
-              <article className="feature-card" key={feature.number}>
-                <div className="feature-topline">
-                  <span>{feature.number} / 03</span>
-                  <span className="feature-icon" aria-hidden="true">
-                    {feature.icon}
-                  </span>
+          <div className="style-grid">
+            {travelStyles.map((style) => (
+              <article className="style-card" key={style.type}>
+                <div className="style-card-top">
+                  <span className="style-icon" aria-hidden="true">{style.icon}</span>
+                  <span className="style-type">{style.type}</span>
                 </div>
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
+                <blockquote>“{style.quote}”</blockquote>
+                <p>{style.note}</p>
+                <a href="#trip-search" aria-label={`Plan a ${style.type.toLowerCase()} trip`}>
+                  Find your version <span aria-hidden="true">↗</span>
+                </a>
               </article>
             ))}
           </div>
         </Container>
       </section>
 
-      <footer className="site-footer">
-        <Container maxWidth="lg" className="page-container footer-inner">
-          <a className="brand footer-brand" href="#" aria-label="SafarAI home">
-            <span className="brand-mark">s</span>
-            <span>
-              Safar<span className="brand-ai">AI</span>
-            </span>
-          </a>
-          <span>Go where your curiosity takes you.</span>
-          <span>© 2026 SafarAI</span>
+      <section className="guides-section" id="guides">
+        <Container maxWidth="lg" className="market-container guides-layout">
+          <div className="guides-intro">
+            <p className="section-eyebrow">A LITTLE HELP, A LOT OF HEART</p>
+            <h2>Meet your AI travel guides.</h2>
+            <p>
+              Pick a planning style to get ideas that match what you&apos;re
+              excited about. Your trip stays yours.
+            </p>
+            <Button className="guide-button" href="#trip-search" variant="contained">
+              Find your travel style <span aria-hidden="true">↗</span>
+            </Button>
+          </div>
+          <div className="guide-grid">
+            {guides.map((guide) => (
+              <article className="guide-card" key={guide.name}>
+                <div className={`guide-avatar ${guide.color}`} aria-hidden="true">
+                  {guide.initials}
+                </div>
+                <span className="guide-label">SAFARAI GUIDE</span>
+                <h3>{guide.name}</h3>
+                <strong>{guide.role}</strong>
+                <p>{guide.description}</p>
+              </article>
+            ))}
+          </div>
         </Container>
-      </footer>
+      </section>
+
+      <section className="faq-section" id="faq">
+        <Container maxWidth="lg" className="market-container faq-layout">
+          <div className="faq-intro">
+            <p className="section-eyebrow">GOOD TO KNOW</p>
+            <h2>Questions before takeoff?</h2>
+            <p>Here are a few helpful things to know before you start planning.</p>
+            <a href="#trip-search">Still curious? Start planning <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="faq-list">
+            {faqs.map((faq, index) => (
+              <Accordion key={faq.question} disableGutters elevation={0}>
+                <AccordionSummary
+                  expandIcon={<span className="faq-expand" aria-hidden="true">+</span>}
+                  aria-controls={`faq-answer-${index}`}
+                  id={`faq-question-${index}`}
+                >
+                  {faq.question}
+                </AccordionSummary>
+                <AccordionDetails id={`faq-answer-${index}`}>
+                  {faq.answer}
+                </AccordionDetails>
+              </Accordion>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="enquiry-section">
+        <Container maxWidth="lg" className="market-container enquiry-inner">
+          <div>
+            <p className="section-eyebrow">YOUR NEXT CHAPTER IS OUT THERE</p>
+            <h2>Let&apos;s make a little room for wonder.</h2>
+            <p>Start with a destination. Leave with a trip that feels like yours.</p>
+          </div>
+          <Button href="#trip-search" className="enquiry-button" variant="contained">
+            Start planning <span aria-hidden="true">↗</span>
+          </Button>
+        </Container>
+      </section>
+
     </main>
   );
 }
