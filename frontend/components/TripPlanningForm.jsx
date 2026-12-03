@@ -1,9 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Container, MenuItem, Paper, TextField } from "@mui/material";
+import {
+  Button,
+  CircularProgress,
+  Container,
+  MenuItem,
+  Paper,
+  TextField,
+} from "@mui/material";
+
+import Health from "../services/health.service";
+import generateTravelPlan from "../services/travel.service";
 
 const initialTripDetails = {
+  from: "India",
   destination: "",
   duration: "",
   travellers: "1",
@@ -17,8 +28,8 @@ const popularDestinations = ["Japan", "Italy", "Bali", "Culture"];
 
 export default function TripPlanningForm({ onSearch }) {
   const [tripDetails, setTripDetails] = useState(initialTripDetails);
-  const [submittedTrip, setSubmittedTrip] = useState(null);
   const [error, setError] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
 
   function handleTripDetailChange(event) {
     const { name, value } = event.target;
@@ -26,11 +37,10 @@ export default function TripPlanningForm({ onSearch }) {
       ...currentDetails,
       [name]: value,
     }));
-    setSubmittedTrip(null);
     setError("");
   }
 
-  function handleGenerateTrip(event) {
+  async function handleGenerateTrip(event) {
     event.preventDefault();
     const destination = tripDetails.destination.trim();
 
@@ -39,14 +49,35 @@ export default function TripPlanningForm({ onSearch }) {
       return;
     }
 
-    const trip = { ...tripDetails, destination };
-    setTripDetails(trip);
-    setSubmittedTrip(trip);
-    onSearch(destination);
-    document.getElementById("trip-ideas")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    setIsGenerating(true);
+    setError("");
+
+    try {
+      const healthResponse = await generateTravelPlan(tripDetails);
+      console.log("Health check response:", healthResponse);
+
+      if (!healthResponse.success) {
+        throw new Error("The travel planning service is unavailable.");
+      }
+
+      setTripDetails((currentDetails) => ({
+        ...currentDetails,
+        destination,
+      }));
+      onSearch(destination);
+      document.getElementById("trip-ideas")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Could not connect to the travel planning service.",
+      );
+    } finally {
+      setIsGenerating(false);
+    }
   }
 
   function handlePopularDestination(destination) {
@@ -54,7 +85,6 @@ export default function TripPlanningForm({ onSearch }) {
       ...currentDetails,
       destination,
     }));
-    setSubmittedTrip(null);
     setError("");
     onSearch(destination);
     document.getElementById("trip-ideas")?.scrollIntoView({
@@ -178,8 +208,19 @@ export default function TripPlanningForm({ onSearch }) {
             type="submit"
             className="market-search-button"
             variant="contained"
+            disabled={isGenerating}
           >
-            Generate My AI Trip <span aria-hidden="true">↗</span>
+            {isGenerating ? (
+              <>
+                <CircularProgress size={18} color="inherit" />
+                <span>Generating your AI trip...</span>
+              </>
+            ) : (
+              <>
+                <span>Generate My AI Trip</span>
+                <span aria-hidden="true">↗</span>
+              </>
+            )}
           </Button>
         </div>
 
@@ -187,22 +228,6 @@ export default function TripPlanningForm({ onSearch }) {
           <p className="trip-form-error" role="alert">
             {error}
           </p>
-        )}
-        {submittedTrip && (
-          <div className="trip-confirmation" role="status">
-            <strong>Your trip brief is ready</strong>
-            <span>
-              {submittedTrip.duration} days in {submittedTrip.destination} for{" "}
-              {submittedTrip.travellers} traveller
-              {submittedTrip.travellers === "1" ? "" : "s"} ·{" "}
-              {submittedTrip.budget} · {submittedTrip.travelStyle} ·{" "}
-              {submittedTrip.travelMode}
-            </span>
-            <small>
-              Connect SafarAI&apos;s itinerary service to turn these details
-              into your personalized plan.
-            </small>
-          </div>
         )}
       </Paper>
 
