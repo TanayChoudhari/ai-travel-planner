@@ -399,6 +399,343 @@ button {
   font-size: 11px;
 }
 
+.travel-plan-result {
+  margin-top: 24px;
+  padding: 28px;
+  border: 1px solid #e8eae6;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(26 48 40 / 8%);
+  scroll-margin-top: 24px;
+}
+
+.travel-plan-result-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--line);
+}
+
+.travel-plan-heading-mark {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #d5e4d8;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 21px;
+}
+
+.travel-plan-result-heading .section-eyebrow {
+  margin: 0 0 5px;
+}
+
+.travel-plan-result-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(20px, 2.4vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.travel-plan-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+  padding-top: 21px;
+}
+
+.travel-plan-summary,
+.travel-plan-itinerary-section {
+  grid-column: 1 / -1;
+}
+
+.travel-plan-summary {
+  padding: 16px 19px;
+  border-left: 3px solid var(--orange);
+  border-radius: 3px;
+  background: #f0f5f0;
+}
+
+.travel-plan-summary-label {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.8px;
+}
+
+.travel-plan-summary-copy {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.travel-plan-section {
+  min-width: 0;
+}
+
+.travel-plan-itinerary-section {
+  padding: 18px;
+  border: 1px solid #dfe5df;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.travel-plan-suggestions-section,
+.travel-plan-budget-section {
+  height: 100%;
+  padding: 16px;
+  border: 1px solid #dfe5df;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.travel-plan-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.travel-plan-section-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.travel-plan-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.travel-plan-days {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.travel-plan-days.has-odd-days > .travel-plan-day-card:last-child {
+  grid-column: 1 / -1;
+  width: calc(50% - 6px);
+  justify-self: center;
+}
+
+.travel-plan-day-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fcfdfb;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.travel-plan-day-card:hover {
+  box-shadow: 0 8px 20px rgb(26 48 40 / 8%);
+  transform: translateY(-2px);
+}
+
+.travel-plan-day-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.travel-plan-day-number {
+  flex: 0 0 auto;
+  padding: 5px 7px;
+  border-radius: 2px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.travel-plan-day-heading h4 {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.travel-plan-day-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+.travel-plan-day-detail {
+  min-width: 0;
+}
+
+.travel-plan-day-detail h5 {
+  margin: 0 0 7px;
+  color: #78827b;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.travel-plan-day-detail > span,
+.travel-plan-data-field dd {
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.travel-plan-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.travel-plan-tags li {
+  padding: 5px 8px;
+  border: 1px solid #e2e9e2;
+  border-radius: 2px;
+  background: #f7f9f6;
+  color: #47574e;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.travel-plan-suggestions {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.travel-plan-suggestions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fbfcfa;
+  color: #48564e;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.travel-plan-suggestion-number {
+  flex: 0 0 auto;
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.travel-plan-budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 9px;
+}
+
+.travel-plan-budget-card {
+  display: grid;
+  gap: 7px;
+  padding: 13px;
+  border: 1px solid #e8eae6;
+  border-radius: 3px;
+  background: #f8f9f6;
+}
+
+.travel-plan-budget-card > span {
+  color: #78827b;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.travel-plan-budget-card strong {
+  color: var(--green-dark);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.travel-plan-extra {
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.travel-plan-data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.travel-plan-data-field {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fbfcfa;
+}
+
+.travel-plan-data-field dt {
+  margin-bottom: 5px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.travel-plan-data-field dd {
+  margin: 0;
+}
+
+.travel-plan-data-field dd > span {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.travel-plan-nested-list {
+  display: grid;
+  gap: 8px;
+}
+
+.travel-plan-nested-card {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.travel-plan-empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.travel-plan-list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 17px;
+  color: #48564e;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
 .market-search-button.MuiButton-root {
   min-height: 45px;
   padding: 10px 18px;
@@ -1242,6 +1579,36 @@ button {
   .market-container.MuiContainer-root {
     padding-right: 22px;
     padding-left: 22px;
+  }
+
+  .travel-plan-result {
+    padding: 19px;
+  }
+
+  .travel-plan-days,
+  .travel-plan-day-details,
+  .travel-plan-data-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-plan-content {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-plan-summary,
+  .travel-plan-itinerary-section {
+    grid-column: auto;
+  }
+
+  .travel-plan-days.has-odd-days > .travel-plan-day-card:last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .travel-plan-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
   }
 
   .utility-inner {

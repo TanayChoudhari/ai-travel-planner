@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   CircularProgress,
@@ -10,8 +10,8 @@ import {
   TextField,
 } from "@mui/material";
 
-import Health from "../services/health.service";
 import generateTravelPlan from "../services/travel.service";
+import TravelPlanResult from "./TravelPlanResult";
 
 const initialTripDetails = {
   from: "India",
@@ -28,8 +28,18 @@ const popularDestinations = ["Japan", "Italy", "Bali", "Culture"];
 
 export default function TripPlanningForm({ onSearch }) {
   const [tripDetails, setTripDetails] = useState(initialTripDetails);
+  const [travelPlan, setTravelPlan] = useState(null);
   const [error, setError] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
+
+  useEffect(() => {
+    if (travelPlan) {
+      document.getElementById("generated-trip")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [travelPlan]);
 
   function handleTripDetailChange(event) {
     const { name, value } = event.target;
@@ -51,24 +61,15 @@ export default function TripPlanningForm({ onSearch }) {
 
     setIsGenerating(true);
     setError("");
+    setTravelPlan(null);
 
     try {
-      const healthResponse = await generateTravelPlan(tripDetails);
-      console.log("Health check response:", healthResponse);
-
-      if (!healthResponse.success) {
-        throw new Error("The travel planning service is unavailable.");
+      const travelPlanResponse = await generateTravelPlan(tripDetails);
+      if (!travelPlanResponse.success || !travelPlanResponse.data) {
+        throw new Error("The travel planning service returned no trip plan.");
       }
 
-      setTripDetails((currentDetails) => ({
-        ...currentDetails,
-        destination,
-      }));
-      onSearch(destination);
-      document.getElementById("trip-ideas")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+      setTravelPlan(travelPlanResponse.data);
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -230,6 +231,8 @@ export default function TripPlanningForm({ onSearch }) {
           </p>
         )}
       </Paper>
+
+      {travelPlan && <TravelPlanResult data={travelPlan} />}
 
       <div className="search-helper">
         <span>Popular right now:</span>
